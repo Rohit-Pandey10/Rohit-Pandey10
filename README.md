@@ -1,7 +1,5 @@
 <img src="assets/hero.svg?v=3" alt="Rohit Pandey, Computer Engineering student building web apps and developer tools" width="100%">
 
-<img src="assets/numbers.svg?v=3" alt="4 live products, 4 CP platforms tracked, 7 brand interview steps, 0 server uploads in Clinch" width="100%">
-
 ### Projects
 
 <img src="assets/projects.svg?v=3" alt="Clinch, JakeResume, BrandLoom, Portfolio" width="100%">

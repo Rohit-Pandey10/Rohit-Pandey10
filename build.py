@@ -40,16 +40,6 @@ b+=t(410,yy-6,"1",12,"t",MONO,700)+t(480,yy+17,"n",12,"t",MONO,700)
 b+=t(4,292,"SELECT * FROM projects WHERE live = true;",14,"t",MONO,700)
 open("assets/hero.svg","w").write(svg(900,310,b,"Rohit Pandey, Computer Engineering student building web apps and developer tools"))
 
-# NUMBERS (quiet)
-cols=[("live_products","4"),("cp_platforms_tracked","4"),("brand_interview_steps","7"),("server_uploads_in_clinch","0")]
-cw=224
-b=f'<rect x="4" y="4" width="892" height="96" rx="6" fill="none" class="h" stroke-width="1"/>'
-for i,(k,v) in enumerate(cols):
-    cx=4+cw*i+cw/2
-    if i: b+=f'<path d="M{4+cw*i} 4V100" class="h" stroke-width="1"/>'
-    b+=t(cx,32,k,12,"m",MONO,400,"middle")+t(cx,80,v,38,"t",SANS,700,"middle")
-open("assets/numbers.svg","w").write(svg(900,104,b,"4 live products, 4 competitive programming platforms tracked, 7 brand interview steps, 0 server uploads in Clinch"))
-
 # PROJECTS (quiet cards)
 import textwrap
 cards=[("Clinch","PDF toolkit that runs in the browser. Merge, compress, OCR and encrypt with no uploads.","React · TypeScript · WebAssembly"),

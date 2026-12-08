@@ -1,4 +1,4 @@
-BG="#0C2340"; GRID="#17385E"; LINE="#8EC5FF"; TXT="#E8F1FA"; MUT="#7FA3C7"; HEAD="#143B66"; KEY="#FFC247"
+BG="#000000"; GRID="#161616"; LINE="#FFFFFF"; TXT="#FFFFFF"; MUT="#8C8C8C"; HEAD="#FFFFFF"; KEY="#FFFFFF"; HTXT="#000000"
 MONO="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
 SANS="'Segoe UI',Helvetica,Arial,sans-serif"
 
@@ -15,11 +15,11 @@ def t(x,y,s,size=14,fill=TXT,font=MONO,weight=400,anchor="start"):
 def table(x,y,w,name,rows,rowh=30,keyrow=True):
     h=34+rowh*len(rows)
     o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
-    o+=f'<path d="M{x} {y+34}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+34}Z" fill="{HEAD}" stroke="{LINE}" stroke-width="1.5"/>'
-    o+=t(x+14,y+22,name,15,TXT,MONO,700)
+    o+=f'<path d="M{x} {y+34}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+34}Z" fill="{HEAD}"/>'
+    o+=t(x+14,y+22,name,15,HTXT,MONO,700)
     for i,(k,v,pk) in enumerate(rows):
         ry=y+34+rowh*i
-        if i: o+=f'<path d="M{x} {ry}H{x+w}" stroke="{GRID}" stroke-width="1"/>'
+        if i: o+=f'<path d="M{x} {ry}H{x+w}" stroke="#2A2A2A" stroke-width="1"/>'
         o+=t(x+14,ry+20,"PK" if pk else "",11,KEY,MONO,700)
         o+=t(x+44,ry+20,k,13,MUT)
         o+=t(x+w-14,ry+20,v,13,TXT,MONO,400,"end")
@@ -46,12 +46,12 @@ cols=[("live_products","4"),("cp_platforms_tracked","4"),("brand_interview_steps
 w=900;cw=w/4
 b=""
 b+=f'<rect x="20" y="20" width="860" height="100" rx="6" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
-b+=f'<path d="M20 52V26a6 6 0 0 1 6 -6H874a6 6 0 0 1 6 6V52Z" fill="{HEAD}" stroke="{LINE}" stroke-width="1.5"/>'
+b+=f'<path d="M20 52V26a6 6 0 0 1 6 -6H874a6 6 0 0 1 6 6V52Z" fill="{HEAD}"/>'
 for i,(k,v) in enumerate(cols):
     cx=20+215*i+107.5
     if i: b+=f'<path d="M{20+215*i} 20V120" stroke="{GRID}" stroke-width="1"/>'
-    b+=t(cx,41,k,12,TXT,MONO,700,"middle")
-    b+=t(cx,95,v,38,KEY if i==3 else TXT,SANS,700,"middle")
+    b+=t(cx,41,k,12,HTXT,MONO,700,"middle")
+    b+=t(cx,95,v,38,TXT,SANS,700,"middle")
 open("assets/numbers.svg","w").write(svg(900,140,b,"4 live products, 4 competitive programming platforms tracked, 7 brand interview steps, 0 server uploads in Clinch"))
 
 # PROJECTS
@@ -64,9 +64,9 @@ b=""
 for i,(n,d,s) in enumerate(cards):
     x=20+i%2*440; y=20+i//2*190; w=420; h=170
     b+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
-    b+=f'<path d="M{x} {y+36}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+36}Z" fill="{HEAD}" stroke="{LINE}" stroke-width="1.5"/>'
-    b+=t(x+16,y+24,n,16,TXT,MONO,700)
-    b+=f'<circle cx="{x+w-60}" cy="{y+19}" r="4.5" fill="{KEY}"/>'+t(x+w-48,y+23,"live",12,MUT)
+    b+=f'<path d="M{x} {y+36}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+36}Z" fill="{HEAD}"/>'
+    b+=t(x+16,y+24,n,16,HTXT,MONO,700)
+    b+=f'<circle cx="{x+w-60}" cy="{y+19}" r="4.5" fill="#000000"/>'+t(x+w-48,y+23,"live",12,"#333333")
     for j,line in enumerate(textwrap.wrap(d,44)):
         b+=t(x+16,y+66+j*22,line,14,TXT,SANS)
     b+=t(x+16,y+h-18,s,12,KEY,MONO,700)

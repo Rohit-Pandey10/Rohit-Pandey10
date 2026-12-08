@@ -1,85 +1,73 @@
-BG="#000000"; GRID="#161616"; LINE="#FFFFFF"; TXT="#FFFFFF"; MUT="#8C8C8C"; HEAD="#FFFFFF"; KEY="#FFFFFF"; HTXT="#000000"
 MONO="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
-SANS="'Segoe UI',Helvetica,Arial,sans-serif"
+SANS="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+STYLE=("<style>.t{fill:#fff}.m{fill:#8b949e}.f{fill:#fff}.inv{fill:#000}.l{stroke:#fff}.h{stroke:#30363d}"
+"@media (prefers-color-scheme: light){.t{fill:#000}.m{fill:#57606a}.f{fill:#000}.inv{fill:#fff}.l{stroke:#000}.h{stroke:#d0d7de}}</style>")
 
 def svg(w,h,body,title):
-    grid="".join(f'<path d="M{x} 0V{h}" stroke="{GRID}" stroke-width="1"/>' for x in range(0,w,30))
-    grid+="".join(f'<path d="M0 {y}H{w}" stroke="{GRID}" stroke-width="1"/>' for y in range(0,h,30))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{title}">'
-            f'<title>{title}</title><rect width="{w}" height="{h}" rx="10" fill="{BG}"/>'
-            f'<g opacity=".55">{grid}</g>{body}</svg>')
+            f'<title>{title}</title>{STYLE}{body}</svg>')
 
-def t(x,y,s,size=14,fill=TXT,font=MONO,weight=400,anchor="start"):
-    return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{s}</text>'
+def t(x,y,s,size=14,cls="t",font=MONO,weight=400,anchor="start"):
+    return f'<text x="{x}" y="{y}" class="{cls}" font-family="{font}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{s}</text>'
 
-def table(x,y,w,name,rows,rowh=30,keyrow=True):
+def table(x,y,w,name,rows,rowh=30,bold=False,pk_first=False):
     h=34+rowh*len(rows)
-    o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
-    o+=f'<path d="M{x} {y+34}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+34}Z" fill="{HEAD}"/>'
-    o+=t(x+14,y+22,name,15,HTXT,MONO,700)
-    for i,(k,v,pk) in enumerate(rows):
+    ec="l" if bold else "h"
+    o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" class="{ec}" stroke-width="{1.5 if bold else 1}"/>'
+    if bold:
+        o+=f'<path d="M{x} {y+34}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+34}Z" class="f"/>'
+        o+=t(x+14,y+22,name,15,"inv",MONO,700)
+    else:
+        o+=f'<path d="M{x} {y+34}H{x+w}" class="h" stroke-width="1"/>'
+        o+=t(x+14,y+22,name,14,"t",MONO,700)
+    for i,(k,v) in enumerate(rows):
         ry=y+34+rowh*i
-        if i: o+=f'<path d="M{x} {ry}H{x+w}" stroke="#2A2A2A" stroke-width="1"/>'
-        o+=t(x+14,ry+20,"PK" if pk else "",11,KEY,MONO,700)
-        o+=t(x+44,ry+20,k,13,MUT)
-        o+=t(x+w-14,ry+20,v,13,TXT,MONO,400,"end")
+        if i: o+=f'<path d="M{x} {ry}H{x+w}" class="h" stroke-width="1"/>'
+        o+=t(x+14,ry+20,k,13,"m")
+        o+=t(x+w-14,ry+20,v,13,"t",MONO,400,"end")
     return o,h
 
-# HERO
-b=""
-b+=t(40,52,"Rohit Pandey",34,TXT,SANS,700)
-b+=t(40,78,"Computer Engineering, DJSCE Mumbai. Web apps and developer tools.",14,MUT,SANS)
-o1,h1=table(40,104,380,"developer",[("id","rohit_pandey10",True),("studying","Computer Engineering",False),("builds","web apps, dev tools",False),("contest_lang","C++",False)])
-o2,h2=table(520,104,340,"projects",[("pdf","Clinch",False),("resume","JakeResume",False),("brand","BrandLoom",False),("cp stats","Portfolio",False)])
+# HERO (the one bold element)
+b=t(4,44,"Rohit Pandey",38,"t",SANS,700)
+b+=t(4,70,"Computer Engineering at DJSCE Mumbai. I build web apps and developer tools.",15,"m",SANS)
+o1,_=table(4,100,400,"developer",[("id","rohit_pandey10"),("studying","Computer Engineering"),("builds","web apps, dev tools"),("contest_lang","C++")],bold=True)
+o2,_=table(500,100,396,"projects",[("pdf","Clinch"),("resume","JakeResume"),("brand","BrandLoom"),("cp stats","Portfolio")],bold=True)
 b+=o1+o2
-# relation: developer.id -> projects (1 to many)
-yy=104+34+15
-b+=f'<path d="M420 {yy}H470V{yy+30}H520" fill="none" stroke="{KEY}" stroke-width="1.8"/>'
-b+=t(428,yy-6,"1",12,KEY,MONO,700)
-b+=f'<path d="M505 {yy+22}L520 {yy+30}L505 {yy+38}M505 {yy+30}H520" fill="none" stroke="{KEY}" stroke-width="1.8"/>'
-b+=t(40,296,"SELECT * FROM projects WHERE live = true;",14,KEY,MONO,700)
-b+=t(40,318,"-- 4 rows",12,MUT)
-open("assets/hero.svg","w").write(svg(900,340,b,"Rohit Pandey, Computer Engineering student building web apps and developer tools"))
+yy=100+34+15
+b+=f'<path d="M404 {yy}H452V{yy+30}H500" fill="none" class="l" stroke-width="1.6"/>'
+b+=f'<path d="M486 {yy+22}L500 {yy+30}L486 {yy+38}" fill="none" class="l" stroke-width="1.6"/>'
+b+=t(410,yy-6,"1",12,"t",MONO,700)+t(480,yy+17,"n",12,"t",MONO,700)
+b+=t(4,292,"SELECT * FROM projects WHERE live = true;",14,"t",MONO,700)
+open("assets/hero.svg","w").write(svg(900,310,b,"Rohit Pandey, Computer Engineering student building web apps and developer tools"))
 
-# NUMBERS (result set)
+# NUMBERS (quiet)
 cols=[("live_products","4"),("cp_platforms_tracked","4"),("brand_interview_steps","7"),("server_uploads_in_clinch","0")]
-w=900;cw=w/4
-b=""
-b+=f'<rect x="20" y="20" width="860" height="100" rx="6" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
-b+=f'<path d="M20 52V26a6 6 0 0 1 6 -6H874a6 6 0 0 1 6 6V52Z" fill="{HEAD}"/>'
+cw=224
+b=f'<rect x="4" y="4" width="892" height="96" rx="6" fill="none" class="h" stroke-width="1"/>'
 for i,(k,v) in enumerate(cols):
-    cx=20+215*i+107.5
-    if i: b+=f'<path d="M{20+215*i} 20V120" stroke="{GRID}" stroke-width="1"/>'
-    b+=t(cx,41,k,12,HTXT,MONO,700,"middle")
-    b+=t(cx,95,v,38,TXT,SANS,700,"middle")
-open("assets/numbers.svg","w").write(svg(900,140,b,"4 live products, 4 competitive programming platforms tracked, 7 brand interview steps, 0 server uploads in Clinch"))
+    cx=4+cw*i+cw/2
+    if i: b+=f'<path d="M{4+cw*i} 4V100" class="h" stroke-width="1"/>'
+    b+=t(cx,32,k,12,"m",MONO,400,"middle")+t(cx,80,v,38,"t",SANS,700,"middle")
+open("assets/numbers.svg","w").write(svg(900,104,b,"4 live products, 4 competitive programming platforms tracked, 7 brand interview steps, 0 server uploads in Clinch"))
 
-# PROJECTS
+# PROJECTS (quiet cards)
+import textwrap
 cards=[("Clinch","PDF toolkit that runs in the browser. Merge, compress, OCR and encrypt with no uploads.","React · TypeScript · WebAssembly"),
 ("JakeResume","LaTeX resume editor with page-budget checks and Overleaf export.","JavaScript · LaTeX"),
 ("BrandLoom","Seven-step interview that turns answers into brand copy and design tokens.","JavaScript · Groq · Gemini"),
 ("Portfolio","Personal site that caches Codeforces, LeetCode, CodeChef and AtCoder stats.","JavaScript · MongoDB")]
-import textwrap
 b=""
 for i,(n,d,s) in enumerate(cards):
-    x=20+i%2*440; y=20+i//2*190; w=420; h=170
-    b+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
-    b+=f'<path d="M{x} {y+36}V{y+6}a6 6 0 0 1 6 -6H{x+w-6}a6 6 0 0 1 6 6V{y+36}Z" fill="{HEAD}"/>'
-    b+=t(x+16,y+24,n,16,HTXT,MONO,700)
-    b+=f'<circle cx="{x+w-60}" cy="{y+19}" r="4.5" fill="#000000"/>'+t(x+w-48,y+23,"live",12,"#333333")
-    for j,line in enumerate(textwrap.wrap(d,44)):
-        b+=t(x+16,y+66+j*22,line,14,TXT,SANS)
-    b+=t(x+16,y+h-18,s,12,KEY,MONO,700)
-open("assets/projects.svg","w").write(svg(900,400,b,"Four live projects: Clinch, JakeResume, BrandLoom and Portfolio"))
+    x=4+i%2*448; y=4+i//2*176; w=444; h=164
+    b+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" class="h" stroke-width="1"/>'
+    b+=f'<path d="M{x} {y+38}H{x+w}" class="h" stroke-width="1"/>'
+    b+=t(x+16,y+25,n,16,"t",MONO,700)
+    b+=f'<circle cx="{x+w-58}" cy="{y+20}" r="4" class="f"/>'+t(x+w-46,y+24,"live",12,"m")
+    for j,line in enumerate(textwrap.wrap(d,46)):
+        b+=t(x+16,y+68+j*22,line,14,"t",SANS)
+    b+=t(x+16,y+h-16,s,12,"m",MONO)
+open("assets/projects.svg","w").write(svg(900,348,b,"Four live projects: Clinch, JakeResume, BrandLoom and Portfolio"))
 
 # STACK
-rows=[("languages","C++, JavaScript, TypeScript, Python, SQL",False),("web","React, Node.js, Express, Tailwind CSS, MongoDB, PostgreSQL",False),("tools","Docker, Git, LaTeX, Vercel",False)]
-o,h=table(20,20,860,"stack",rows,34)
-open("assets/stack.svg","w").write(svg(900,h+40,o,"Stack: languages, web and tools"))
-
-# SECTION HEADERS + DIVIDER + FOOTER
-for name,label in [("projects","projects"),("stack","stack"),("links","find me")]:
-    b=f'<rect x="20" y="14" width="5" height="26" fill="{KEY}"/>'+t(36,34,f"-- {label}",20,TXT,MONO,700)
-    open(f"assets/h-{name}.svg","w").write(svg(900,54,b,label))
-b=t(450,36,"COMMIT;",18,KEY,MONO,700,"middle")+t(450,60,"Thanks for reading.",13,MUT,SANS,400,"middle")
-open("assets/footer.svg","w").write(svg(900,80,b,"COMMIT. Thanks for reading."))
+o,h=table(4,4,892,"stack",[("languages","C++, JavaScript, TypeScript, Python, SQL"),("web","React, Node.js, Express, Tailwind CSS, MongoDB, PostgreSQL"),("tools","Docker, Git, LaTeX, Vercel")],34)
+open("assets/stack.svg","w").write(svg(900,h+8,o,"Stack: languages, web and tools"))

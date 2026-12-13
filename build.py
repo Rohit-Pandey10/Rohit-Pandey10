@@ -31,32 +31,37 @@ def table(x,y,w,name,rows,rowh=30,bold=False,pk_first=False):
 b=t(4,44,"Rohit Pandey",38,"t",SANS,700)
 b+=t(4,70,"Computer Engineering at DJSCE Mumbai. I build web apps and developer tools.",15,"m",SANS)
 o1,_=table(4,100,400,"developer",[("id","rohit_pandey10"),("studying","Computer Engineering"),("builds","web apps, dev tools"),("contest_lang","C++")],bold=True)
-o2,_=table(500,100,396,"projects",[("pdf","Clinch"),("resume","JakeResume"),("brand","BrandLoom"),("cp stats","Portfolio")],bold=True)
+o2,_=table(500,100,396,"projects",[("pdf","Clinch"),("logo ai","Inkloom"),("scoping","ClearScope"),("brand","BrandLoom"),("resume","JakeResume")],bold=True)
 b+=o1+o2
 yy=100+34+15
 b+=f'<path d="M404 {yy}H452V{yy+30}H500" fill="none" class="l" stroke-width="1.6"/>'
 b+=f'<path d="M486 {yy+22}L500 {yy+30}L486 {yy+38}" fill="none" class="l" stroke-width="1.6"/>'
 b+=t(410,yy-6,"1",12,"t",MONO,700)+t(480,yy+17,"n",12,"t",MONO,700)
-b+=t(4,292,"SELECT * FROM projects WHERE live = true;",14,"t",MONO,700)
-open("assets/hero.svg","w").write(svg(900,310,b,"Rohit Pandey, Computer Engineering student building web apps and developer tools"))
+b+=t(4,322,"SELECT * FROM projects WHERE live = true;",14,"t",MONO,700)
+open("assets/hero.svg","w").write(svg(900,340,b,"Rohit Pandey, Computer Engineering student building web apps and developer tools"))
 
 # PROJECTS (quiet cards)
 import textwrap
 cards=[("Clinch","PDF toolkit that runs in the browser. Merge, compress, OCR and encrypt with no uploads.","React · TypeScript · WebAssembly"),
-("JakeResume","LaTeX resume editor with page-budget checks and Overleaf export.","JavaScript · LaTeX"),
+("Inkloom","Specialised AI models for logo design: brand analysis, typography and symbol lockups.","TypeScript · React Router · Cloudflare"),
+("ClearScope","Turns client messages into confirmed, unclear and missing scope items with verbatim quotes.","React · Express · Groq · Gemini"),
 ("BrandLoom","Seven-step interview that turns answers into brand copy and design tokens.","JavaScript · Groq · Gemini"),
-("Portfolio","Personal site that caches Codeforces, LeetCode, CodeChef and AtCoder stats.","JavaScript · MongoDB")]
+("JakeResume","LaTeX resume editor with page-budget checks and Overleaf export.","JavaScript · LaTeX")]
 b=""
 for i,(n,d,s) in enumerate(cards):
-    x=4+i%2*448; y=4+i//2*176; w=444; h=164
+    is_last_odd = len(cards) % 2 == 1 and i == len(cards) - 1
+    x=4 if is_last_odd else 4+i%2*448
+    y=4+i//2*176
+    w=892 if is_last_odd else 444
+    h=164
     b+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" class="h" stroke-width="1"/>'
     b+=f'<path d="M{x} {y+38}H{x+w}" class="h" stroke-width="1"/>'
     b+=t(x+16,y+25,n,16,"t",MONO,700)
     b+=f'<circle cx="{x+w-58}" cy="{y+20}" r="4" class="f"/>'+t(x+w-46,y+24,"live",12,"m")
-    for j,line in enumerate(textwrap.wrap(d,46)):
+    for j,line in enumerate(textwrap.wrap(d,96 if is_last_odd else 46)):
         b+=t(x+16,y+68+j*22,line,14,"t",SANS)
     b+=t(x+16,y+h-16,s,12,"m",MONO)
-open("assets/projects.svg","w").write(svg(900,348,b,"Four live projects: Clinch, JakeResume, BrandLoom and Portfolio"))
+open("assets/projects.svg","w").write(svg(900,524,b,"Five live projects: Clinch, Inkloom, ClearScope, BrandLoom and JakeResume"))
 
 # STACK
 o,h=table(4,4,892,"stack",[("languages","C++, JavaScript, TypeScript, Python, SQL"),("web","React, Node.js, Express, Tailwind CSS, MongoDB, PostgreSQL"),("tools","Docker, Git, LaTeX, Vercel")],34)

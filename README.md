@@ -1,14 +1,14 @@
-<img src="assets/hero.svg?v=3" alt="Rohit Pandey, Computer Engineering student building web apps and developer tools" width="100%">
+<img src="assets/hero.svg?v=4" alt="Rohit Pandey, Computer Engineering student building web apps and developer tools" width="100%">
 
 ### Projects
 
-<img src="assets/projects.svg?v=3" alt="Clinch, JakeResume, BrandLoom, Portfolio" width="100%">
+<img src="assets/projects.svg?v=4" alt="Clinch, Inkloom, ClearScope, BrandLoom, JakeResume" width="100%">
 
-**Clinch** [Live](https://clinch-file.vercel.app) · **JakeResume** [Code](https://github.com/Rohit-Pandey10/resume-builder) / [Live](https://jake-resume-builder10.vercel.app) · **BrandLoom** [Code](https://github.com/Rohit-Pandey10/BrandLoom) / [Live](https://brand-loom.vercel.app) · **Portfolio** [Code](https://github.com/Rohit-Pandey10/portfolio) / [Live](https://rohit-pandey10.vercel.app)
+**Clinch** [Code](https://github.com/Rohit-Pandey10/Clinch) / [Live](https://clinch-file.vercel.app) · **Inkloom** [Code](https://github.com/Rohit-Pandey10/inkloom) / [Live](https://inkloom.art) · **ClearScope** [Code](https://github.com/Rohit-Pandey10/clearscope) / [Live](https://clearscope-eight.vercel.app) · **BrandLoom** [Code](https://github.com/Rohit-Pandey10/BrandLoom) / [Live](https://brand-loom.vercel.app) · **JakeResume** [Code](https://github.com/Rohit-Pandey10/resume-builder) / [Live](https://jake-resume-builder10.vercel.app)
 
 ### Stack
 
-<img src="assets/stack.svg?v=3" alt="Languages, web and tools" width="100%">
+<img src="assets/stack.svg?v=4" alt="Languages, web and tools" width="100%">
 
 ### Find me
 

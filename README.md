@@ -2,9 +2,9 @@
 
 ### Projects
 
-<img src="assets/projects.svg?v=4" alt="Clinch, Inkloom, ClearScope, BrandLoom, JakeResume" width="100%">
+<img src="assets/projects.svg?v=4" alt="Clinch, ClearScope, BrandLoom, JakeResume" width="100%">
 
-**Clinch** [Code](https://github.com/Rohit-Pandey10/Clinch) / [Live](https://clinch-file.vercel.app) · **Inkloom** [Code](https://github.com/Rohit-Pandey10/inkloom) / [Live](https://inkloom.art) · **ClearScope** [Code](https://github.com/Rohit-Pandey10/clearscope) / [Live](https://clearscope-eight.vercel.app) · **BrandLoom** [Code](https://github.com/Rohit-Pandey10/BrandLoom) / [Live](https://brand-loom.vercel.app) · **JakeResume** [Code](https://github.com/Rohit-Pandey10/resume-builder) / [Live](https://jake-resume-builder10.vercel.app)
+**Clinch** [Code](https://github.com/Rohit-Pandey10/Clinch) / [Live](https://clinch-file.vercel.app) · **ClearScope** [Code](https://github.com/Rohit-Pandey10/clearscope) / [Live](https://clearscope-eight.vercel.app) · **BrandLoom** [Code](https://github.com/Rohit-Pandey10/BrandLoom) / [Live](https://brand-loom.vercel.app) · **JakeResume** [Code](https://github.com/Rohit-Pandey10/resume-builder) / [Live](https://jake-resume-builder10.vercel.app)
 
 ### Stack
 

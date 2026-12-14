@@ -31,7 +31,7 @@ def table(x,y,w,name,rows,rowh=30,bold=False,pk_first=False):
 b=t(4,44,"Rohit Pandey",38,"t",SANS,700)
 b+=t(4,70,"Computer Engineering at DJSCE Mumbai. I build web apps and developer tools.",15,"m",SANS)
 o1,_=table(4,100,400,"developer",[("id","rohit_pandey10"),("studying","Computer Engineering"),("builds","web apps, dev tools"),("contest_lang","C++")],bold=True)
-o2,_=table(500,100,396,"projects",[("pdf","Clinch"),("logo ai","Inkloom"),("scoping","ClearScope"),("brand","BrandLoom"),("resume","JakeResume")],bold=True)
+o2,_=table(500,100,396,"projects",[("pdf","Clinch"),("scoping","ClearScope"),("brand","BrandLoom"),("resume","JakeResume")],bold=True)
 b+=o1+o2
 yy=100+34+15
 b+=f'<path d="M404 {yy}H452V{yy+30}H500" fill="none" class="l" stroke-width="1.6"/>'
@@ -43,7 +43,6 @@ open("assets/hero.svg","w").write(svg(900,340,b,"Rohit Pandey, Computer Engineer
 # PROJECTS (quiet cards)
 import textwrap
 cards=[("Clinch","PDF toolkit that runs in the browser. Merge, compress, OCR and encrypt with no uploads.","React · TypeScript · WebAssembly"),
-("Inkloom","Specialised AI models for logo design: brand analysis, typography and symbol lockups.","TypeScript · React Router · Cloudflare"),
 ("ClearScope","Turns client messages into confirmed, unclear and missing scope items with verbatim quotes.","React · Express · Groq · Gemini"),
 ("BrandLoom","Seven-step interview that turns answers into brand copy and design tokens.","JavaScript · Groq · Gemini"),
 ("JakeResume","LaTeX resume editor with page-budget checks and Overleaf export.","JavaScript · LaTeX")]
@@ -61,7 +60,7 @@ for i,(n,d,s) in enumerate(cards):
     for j,line in enumerate(textwrap.wrap(d,96 if is_last_odd else 46)):
         b+=t(x+16,y+68+j*22,line,14,"t",SANS)
     b+=t(x+16,y+h-16,s,12,"m",MONO)
-open("assets/projects.svg","w").write(svg(900,524,b,"Five live projects: Clinch, Inkloom, ClearScope, BrandLoom and JakeResume"))
+open("assets/projects.svg","w").write(svg(900,348,b,"Four live projects: Clinch, ClearScope, BrandLoom and JakeResume"))
 
 # STACK
 o,h=table(4,4,892,"stack",[("languages","C++, JavaScript, TypeScript, Python, SQL"),("web","React, Node.js, Express, Tailwind CSS, MongoDB, PostgreSQL"),("tools","Docker, Git, LaTeX, Vercel")],34)

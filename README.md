@@ -1,14 +1,14 @@
-<img src="assets/hero.svg?v=4" alt="Rohit Pandey, Computer Engineering student building web apps and developer tools" width="100%">
+<img src="assets/hero.svg?v=5" alt="Rohit Pandey, Computer Engineering student building web apps and developer tools" width="100%">
 
 ### Projects
 
-<img src="assets/projects.svg?v=4" alt="Clinch, ClearScope, BrandLoom, JakeResume" width="100%">
+<img src="assets/projects.svg?v=5" alt="Clinch, ClearScope, BrandLoom, JakeResume" width="100%">
 
 **Clinch** [Code](https://github.com/Rohit-Pandey10/Clinch) / [Live](https://clinch-file.vercel.app) · **ClearScope** [Code](https://github.com/Rohit-Pandey10/clearscope) / [Live](https://clearscope-eight.vercel.app) · **BrandLoom** [Code](https://github.com/Rohit-Pandey10/BrandLoom) / [Live](https://brand-loom.vercel.app) · **JakeResume** [Code](https://github.com/Rohit-Pandey10/resume-builder) / [Live](https://jake-resume-builder10.vercel.app)
 
 ### Stack
 
-<img src="assets/stack.svg?v=4" alt="Languages, web and tools" width="100%">
+<img src="assets/stack.svg?v=5" alt="Languages, web and tools" width="100%">
 
 ### Find me
 
